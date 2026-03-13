@@ -95,3 +95,32 @@ def text_to_image(text: str, font_size: int = 30, label_height: int = 240) -> Im
 
     img = img.rotate(90, expand=True)
     return img
+
+def draw_dot_border(draw, w, h, spacing=12, r=2):
+    for x in range(0, w, spacing):
+        draw.ellipse((x-r, -r, x+r, r), fill=0)
+        draw.ellipse((x-r, h-r, x+r, h+r), fill=0)
+
+    for y in range(0, h, spacing):
+        draw.ellipse((-r, y-r, r, y+r), fill=0)
+        draw.ellipse((w-r, y-r, w+r, y+r), fill=0)
+
+def draw_triangle_border(draw, w, h, size=10):
+    for x in range(0, w, size):
+        draw.polygon([(x,0),(x+size//2,size),(x+size,0)], fill=0)
+        draw.polygon([(x,h),(x+size//2,h-size),(x+size,h)], fill=0)
+
+    for y in range(0, h, size):
+        draw.polygon([(0,y),(size,y+size//2),(0,y+size)], fill=0)
+        draw.polygon([(w,y),(w-size,y+size//2),(w,y+size)], fill=0)
+
+def draw_dashed_border(draw, w, h, dash=6, gap=4):
+    for x in range(0, w, dash + gap):
+        draw.line((x, 0, x + dash, 0), fill=0)
+        draw.line((x, h-1, x + dash, h-1), fill=0)
+
+    for y in range(0, h, dash + gap):
+        draw.line((0, y, 0, y + dash), fill=0)
+        draw.line((w-1, y, w-1, y + dash), fill=0)
+
+
